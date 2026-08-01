@@ -17,7 +17,7 @@ namespace IdentityService.Infrastructure.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.26")
+                .HasAnnotation("ProductVersion", "10.0.9")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -70,6 +70,10 @@ namespace IdentityService.Infrastructure.Persistence.Migrations
                     b.Property<string>("PasswordHash")
                         .HasColumnType("text");
 
+                    b.PrimitiveCollection<string[]>("Permissions")
+                        .IsRequired()
+                        .HasColumnType("text[]");
+
                     b.Property<string>("PhoneNumber")
                         .HasColumnType("text");
 
@@ -117,22 +121,6 @@ namespace IdentityService.Infrastructure.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("SimplifyYoursTenants", (string)null);
-                });
-
-            modelBuilder.Entity("IdentityService.Infrastructure.Persistence.UserPermission", b =>
-                {
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Permission")
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.HasKey("UserId", "Permission");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("SimplifyYoursUserPermissions", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>", b =>
